@@ -1,4 +1,4 @@
--- Rapidfire Events: full schema, security policies, and seed events.
+-- Rapidfire Events: full schema, and security policies.
 -- Run once in the Supabase SQL editor on a fresh project.
 
 -- Tables ---------------------------------------------------------------
@@ -16,7 +16,7 @@ create table public.events (
   starts_at timestamptz not null,
   location text not null default '',
   description text not null default '',
-  host_id uuid references public.profiles (id) on delete cascade, -- null = seed event
+  host_id uuid references public.profiles (id) on delete cascade, -- null = hostless
   created_at timestamptz not null default now()
 );
 
@@ -96,40 +96,3 @@ create policy "signed-in users read comments" on public.comments
   for select to authenticated using (true);
 create policy "users add their own comments" on public.comments
   for insert to authenticated with check (user_id = (select auth.uid()));
-
--- Seed events -----------------------------------------------------------
--- Hostless, dated relative to today so they stay upcoming.
-
-insert into public.events (title, category, starts_at, location, description) values
-  ('Friday after-work hangout', 'Hangout',
-   date_trunc('day', now()) + interval '2 days 17 hours 30 minutes',
-   'The office rooftop',
-   'Drinks, snacks, and no laptops. Bring a colleague you have not met yet.'),
-  ('Karaoke night', 'Karaoke',
-   date_trunc('day', now()) + interval '4 days 20 hours',
-   'Echo Karaoke Bar, room 3',
-   'Two hours, one private room, zero judgement. Duets encouraged.'),
-  ('Team dinner: pasta edition', 'Dinner',
-   date_trunc('day', now()) + interval '6 days 19 hours',
-   'Trattoria da Luca',
-   'Long table booked for twelve. Tell us about allergies in advance.'),
-  ('Weekend ski trip', 'Ski trip',
-   date_trunc('day', now()) + interval '10 days 7 hours',
-   'Meet at the main station, platform 2',
-   'Two days on the slopes for all levels. Rental gear available at the resort.'),
-  ('Board games and pizza', 'Hangout',
-   date_trunc('day', now()) + interval '12 days 18 hours',
-   'Meeting room Aurora',
-   'Bring your favourite game. Pizza arrives at seven.'),
-  ('Night skiing session', 'Ski trip',
-   date_trunc('day', now()) + interval '16 days 18 hours',
-   'Local slope, lift A',
-   'Floodlit pistes after work, hot chocolate after.'),
-  ('90s hits karaoke battle', 'Karaoke',
-   date_trunc('day', now()) + interval '20 days 20 hours 30 minutes',
-   'Echo Karaoke Bar, main stage',
-   'Teams of three. The crowd decides the winner.'),
-  ('Morning run and coffee', 'Other',
-   date_trunc('day', now()) + interval '23 days 7 hours 30 minutes',
-   'Riverside path, by the bridge',
-   'An easy five kilometres, then coffee. All paces welcome.');

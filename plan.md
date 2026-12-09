@@ -7,7 +7,7 @@ A ninety-minute build of an events app with real user login. The full spec is Gi
 ### Can do
 
 - Sign up with email, password, and display name; log in; log out.
-- See a feed of all upcoming events, soonest first, with seed events from the first visit.
+- See a feed of all upcoming events, soonest first.
 - Create an event: title, category, date and time, location, description.
 - RSVP to anyone's event with one Going toggle, and see who is going.
 - Delete an event you host.
@@ -61,7 +61,7 @@ A ninety-minute build of an events app with real user login. The full spec is Gi
 | Table | Holds | Key columns |
 |---|---|---|
 | `profiles` | One row per user: the display name others see. A trigger creates it on sign-up. | `id` (the auth user's id), `display_name` |
-| `events` | One row per Event. | `title`, `category`, `starts_at`, `location`, `description`, `host_id` (empty for a seed event) |
+| `events` | One row per Event. | `title`, `category`, `starts_at`, `location`, `description`, `host_id` |
 | `rsvps` | One row per user going to an event. | `event_id`, `user_id`; the pair is the primary key, so a user has at most one RSVP per event |
 | `comments` | One row per Comment. | `event_id`, `user_id`, `body` |
 

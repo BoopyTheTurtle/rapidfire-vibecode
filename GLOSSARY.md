@@ -13,16 +13,12 @@ A planned get-together with a title, category, date and time, location, and desc
 _Avoid_: Post, meetup, activity
 
 **Host**:
-The user who created an event. A seed event has no host.
+The user who created an event.
 _Avoid_: Owner, organiser, creator, author
 
 **Category**:
 The fixed type a host picks for an event: Ski trip, Hangout, Karaoke, Dinner, or Other.
 _Avoid_: Template, boilerplate event, tag, type
-
-**Seed event**:
-A ready-made, hostless event placed in the database so the feed is never empty.
-_Avoid_: Boilerplate event, sample, demo event
 
 **RSVP**:
 A user's statement that they are going to an event. A user either has one for an event or has none.
