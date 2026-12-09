@@ -35,8 +35,8 @@ A ninety-minute build of an events app with real user login. The full spec is Gi
 - [x] 7. Host deletes an event.
 - [x] 8. Comments.
 - [x] 9. Push to GitHub.
-- [ ] 10. Supabase: run `supabase/schema.sql`, turn off email confirmation.
-- [ ] 11. Vercel: import the repo, set the two environment variables, deploy.
+- [x] 10. Supabase: run `supabase/schema.sql`, turn off email confirmation.
+- [x] 11. Vercel: import the repo, set the two environment variables, deploy.
 - [ ] 12. Browser pass on the live link with two users (the eight steps in the spec).
 - [ ] 13. Another team uses it from their own devices.
 
