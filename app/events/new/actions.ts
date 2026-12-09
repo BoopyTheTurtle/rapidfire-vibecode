@@ -62,7 +62,9 @@ export async function createEvent(formData: FormData) {
     const { error: uploadError } = await supabase.storage
       .from(EVENT_IMAGE_BUCKET)
       .upload(imagePath, image, { contentType: image.type });
-    if (uploadError) fail("Could not upload the picture. Try again without it.");
+    if (uploadError) {
+      fail(`Could not upload the picture (${uploadError.message}). Try again without it.`);
+    }
   }
 
   const { data, error } = await supabase
@@ -83,7 +85,7 @@ export async function createEvent(formData: FormData) {
     if (imagePath) {
       await supabase.storage.from(EVENT_IMAGE_BUCKET).remove([imagePath]);
     }
-    fail("Could not create the event. Try again.");
+    fail(`Could not create the event (${error?.message ?? "no row returned"}). Try again.`);
   }
 
   // The Host counts as going; if this fails the event still stands.
