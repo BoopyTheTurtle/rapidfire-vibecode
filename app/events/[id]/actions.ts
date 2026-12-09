@@ -3,6 +3,7 @@
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { requireUser } from "@/lib/auth";
+import { EVENT_IMAGE_BUCKET } from "@/lib/events";
 
 export async function toggleRsvp(eventId: string) {
   const { supabase, user } = await requireUser();
@@ -33,10 +34,24 @@ export async function toggleRsvp(eventId: string) {
 }
 
 export async function deleteEvent(eventId: string) {
-  const { supabase } = await requireUser();
+  const { supabase, user } = await requireUser();
+
+  // Note the picture first, so it can be removed once the event is gone.
+  const { data: event } = await supabase
+    .from("events")
+    .select("*")
+    .eq("id", eventId)
+    .eq("host_id", user.id)
+    .maybeSingle();
+
   // Row-level security limits the delete to the Host.
   const { error } = await supabase.from("events").delete().eq("id", eventId);
   if (error) throw new Error(error.message);
+
+  const imagePath = (event as { image_path?: string | null } | null)?.image_path;
+  if (imagePath) {
+    await supabase.storage.from(EVENT_IMAGE_BUCKET).remove([imagePath]);
+  }
   revalidatePath("/");
   redirect("/");
 }

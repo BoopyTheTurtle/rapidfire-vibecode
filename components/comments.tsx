@@ -37,25 +37,25 @@ export async function Comments({ eventId }: { eventId: string }) {
 
   return (
     <section className="card space-y-4">
-      <h2 className="text-lg font-semibold tracking-tight">
+      <h2 className="text-lg font-semibold tracking-tight text-slate-50">
         Comments ({comments.length})
       </h2>
 
       {comments.length === 0 ? (
         <p className="muted">No comments yet.</p>
       ) : (
-        <ul className="divide-y divide-slate-200">
+        <ul className="divide-y divide-slate-800">
           {comments.map((comment) => (
             <li key={comment.id} className="space-y-1 py-3">
               <div className="flex flex-wrap items-baseline gap-x-2">
-                <span className="font-semibold text-slate-900">
+                <span className="font-semibold text-slate-100">
                   {displayName(comment.profiles)}
                 </span>
                 <time className="muted" dateTime={comment.created_at}>
                   {timeFormat.format(new Date(comment.created_at))}
                 </time>
               </div>
-              <p className="whitespace-pre-wrap break-words text-slate-800">
+              <p className="body-text whitespace-pre-wrap break-words">
                 {comment.body}
               </p>
             </li>

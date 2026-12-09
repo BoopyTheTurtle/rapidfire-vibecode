@@ -1,5 +1,6 @@
 -- Rapidfire Events: full schema, and security policies.
--- Run once in the Supabase SQL editor on a fresh project.
+-- Run once in the Supabase SQL editor on a fresh project, then run
+-- migration-002-categories-and-pictures.sql.
 
 -- Tables ---------------------------------------------------------------
 

@@ -27,7 +27,7 @@ export default async function LoginPage({
           Log in
         </button>
       </form>
-      <p className="mt-4 text-center text-sm text-slate-600">
+      <p className="mt-4 muted text-center">
         New here?{" "}
         <Link className="link" href="/signup">
           Sign up

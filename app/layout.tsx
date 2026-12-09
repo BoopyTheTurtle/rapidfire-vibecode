@@ -20,7 +20,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className={`${geistSans.variable} h-full antialiased`}>
-      <body className="min-h-full bg-slate-50 text-slate-900">
+      <body className="min-h-full bg-slate-950 text-slate-100">
         <Header />
         <main className="mx-auto max-w-2xl px-4 py-8">{children}</main>
       </body>

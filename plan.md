@@ -8,7 +8,7 @@ A ninety-minute build of an events app with real user login. The full spec is Gi
 
 - Sign up with email, password, and display name; log in; log out.
 - See a feed of all upcoming events, soonest first.
-- Create an event: title, category, date and time, location, description.
+- Create an event: title, category (from a list, or your own), date and time in five-minute steps, location, description, and an optional picture.
 - RSVP to anyone's event with one Going toggle, and see who is going.
 - Delete an event you host.
 - Comment on an event.
@@ -20,7 +20,7 @@ A ninety-minute build of an events app with real user login. The full spec is Gi
 - Follows, friends, invitations, and private events.
 - Editing events; editing or deleting comments.
 - RSVP states beyond Going (Maybe, Can't go).
-- Images, capacity limits, and notifications.
+- Capacity limits and notifications.
 - Password reset, social login, and email confirmation.
 - Automated tests.
 
@@ -37,6 +37,8 @@ A ninety-minute build of an events app with real user login. The full spec is Gi
 - [x] 9. Push to GitHub.
 - [x] 10. Supabase: run `supabase/schema.sql`, turn off email confirmation.
 - [x] 11. Vercel: import the repo, set the two environment variables, deploy.
+- [x] 11a. Second round: dark theme, friendlier date picker, more categories, event pictures.
+- [ ] 11b. Supabase: run `supabase/migration-002-categories-and-pictures.sql`.
 - [ ] 12. Browser pass on the live link with two users (the eight steps in the spec).
 - [ ] 13. Another team uses it from their own devices.
 
@@ -61,11 +63,11 @@ A ninety-minute build of an events app with real user login. The full spec is Gi
 | Table | Holds | Key columns |
 |---|---|---|
 | `profiles` | One row per user: the display name others see. A trigger creates it on sign-up. | `id` (the auth user's id), `display_name` |
-| `events` | One row per Event. | `title`, `category`, `starts_at`, `location`, `description`, `host_id` |
+| `events` | One row per Event. | `title`, `category`, `starts_at`, `location`, `description`, `host_id`, `image_path` |
 | `rsvps` | One row per user going to an event. | `event_id`, `user_id`; the pair is the primary key, so a user has at most one RSVP per event |
 | `comments` | One row per Comment. | `event_id`, `user_id`, `body` |
 
-Deleting an event deletes its RSVPs and comments with it. Supabase keeps emails and password hashes in its own private `auth.users` table, which the app never reads.
+Event pictures are files in a Supabase Storage bucket, `event-images`, one folder per user; `image_path` points at the file. Deleting an event deletes its RSVPs and comments with it. Supabase keeps emails and password hashes in its own private `auth.users` table, which the app never reads.
 
 ### One access rule
 

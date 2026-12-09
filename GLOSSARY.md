@@ -9,7 +9,7 @@ A person with an account, known to others by a display name.
 _Avoid_: Member, account, profile
 
 **Event**:
-A planned get-together with a title, category, date and time, location, and description.
+A planned get-together with a title, category, date and time, location, description, and an optional picture.
 _Avoid_: Post, meetup, activity
 
 **Host**:
@@ -17,7 +17,7 @@ The user who created an event.
 _Avoid_: Owner, organiser, creator, author
 
 **Category**:
-The fixed type a host picks for an event: Ski trip, Hangout, Karaoke, Dinner, or Other.
+The kind of event, shown as a badge. A host picks one from a list or writes their own.
 _Avoid_: Template, boilerplate event, tag, type
 
 **RSVP**:

@@ -31,7 +31,7 @@ export default async function SignupPage({
           Sign up
         </button>
       </form>
-      <p className="mt-4 text-center text-sm text-slate-600">
+      <p className="mt-4 muted text-center">
         Already have an account?{" "}
         <Link className="link" href="/login">
           Log in

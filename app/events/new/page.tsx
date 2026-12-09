@@ -1,6 +1,8 @@
 import Link from "next/link";
 import { requireUser } from "@/lib/auth";
-import { CATEGORIES } from "@/lib/events";
+import { CategoryPicker } from "@/components/category-picker";
+import { DateTimePicker } from "@/components/date-time-picker";
+import { ImagePicker } from "@/components/image-picker";
 import { createEvent } from "./actions";
 
 export const metadata = { title: "Create event" };
@@ -22,23 +24,8 @@ export default async function NewEventPage({
           <span>Title</span>
           <input className="input" type="text" name="title" required maxLength={120} />
         </label>
-        <label className="field">
-          <span>Category</span>
-          <select className="input" name="category" required defaultValue="">
-            <option value="" disabled>
-              Choose a category
-            </option>
-            {CATEGORIES.map((c) => (
-              <option key={c} value={c}>
-                {c}
-              </option>
-            ))}
-          </select>
-        </label>
-        <label className="field">
-          <span>Date and time</span>
-          <input className="input" type="datetime-local" name="starts_at" required />
-        </label>
+        <CategoryPicker />
+        <DateTimePicker />
         <label className="field">
           <span>Location</span>
           <input className="input" type="text" name="location" />
@@ -47,6 +34,7 @@ export default async function NewEventPage({
           <span>Description</span>
           <textarea className="input" name="description" rows={4} />
         </label>
+        <ImagePicker />
         <div className="flex items-center gap-4">
           <button className="btn" type="submit">
             Create event
