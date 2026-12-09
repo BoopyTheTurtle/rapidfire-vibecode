@@ -22,7 +22,8 @@ Next.js 16 differs from older versions (for example, `proxy.ts` replaces `middle
 
 - `npm run dev` runs the app locally; it needs `.env.local` (see `.env.example`).
 - `npm run build` type-checks and builds. `npm run lint` lints. The project has no automated tests; the spec's browser pass is the test.
-- `supabase/schema.sql` holds the whole schema, and the row-level security policies. It runs once in the Supabase SQL editor.
+- `supabase/schema.sql` holds the base schema and the row-level security policies; numbered `supabase/migration-*.sql` files follow it. Edgar runs each once in the Supabase SQL editor, so every schema change needs a new migration file.
+- Event pictures live in the public Storage bucket `event-images`, under a folder named after the uploader's user id. The browser shrinks a picture before the create-event server action uploads it.
 - Pages read through `requireUser()` in `lib/auth.ts`, so row-level security applies. Mutations are server actions.
 - Event times go through `parseEventTime` and `formatEventTime` in `lib/events.ts`.
 - Shared CSS classes (`btn`, `card`, `input`, `badge`, ...) live in `app/globals.css`.
